@@ -1,9 +1,12 @@
 import { createClient } from '@supabase/supabase-js'
-import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY } from '$app/env/public'
+import { PUBLIC_TELEMETRY_SOURCE } from '$app/env/public'
+
+const SUPABASE_URL = 'https://sfhqtpvzdykhgmxrdnbd.supabase.co'
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_pq6j9itvLtgIBJ_pJ-tEtQ_6fmexryP'
 
 const client =
-	PUBLIC_SUPABASE_URL && PUBLIC_SUPABASE_PUBLISHABLE_KEY
-		? createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+	SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY && PUBLIC_TELEMETRY_SOURCE
+		? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
 		: null
 
 type TrackProps =
