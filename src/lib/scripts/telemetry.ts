@@ -1,12 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY } from '$app/env/public'
 
-function tryGetClient() {
-	if (!PUBLIC_SUPABASE_URL || !PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
-		return null
-	}
-	return createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY)
-}
+const client =
+	PUBLIC_SUPABASE_URL && PUBLIC_SUPABASE_PUBLISHABLE_KEY
+		? createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+		: null
 
 type TrackProps =
 	| {
@@ -25,7 +23,6 @@ type TrackProps =
 
 export const Telemetry = {
 	track(event: TrackProps) {
-		const client = tryGetClient()
 		if (!client) {
 			return
 		}
