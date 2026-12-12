@@ -15,4 +15,9 @@ export const variables = defineEnvVars({
 		static: true,
 		schema: (value) => value?.trim() || undefined,
 	},
+	PUBLIC_TELEMETRY_SOURCE: {
+		public: true,
+		static: true,
+		schema: (value) => value?.trim() || undefined,
+	},
 })
