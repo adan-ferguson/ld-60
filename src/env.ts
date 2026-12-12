@@ -7,8 +7,12 @@ export const variables = defineEnvVars({
 	},
 	PUBLIC_SUPABASE_PUBLISHABLE_KEY: {
 		public: true,
+		static: true,
+		schema: (value) => value?.trim() || undefined,
 	},
 	PUBLIC_SUPABASE_URL: {
 		public: true,
+		static: true,
+		schema: (value) => value?.trim() || undefined,
 	},
 })
