@@ -5,4 +5,10 @@ export const variables = defineEnvVars({
 		public: false,
 		schema: (val) => (['static', 'vercel'].includes(val ?? 'vercel') ? val : 'vercel'),
 	},
+	PUBLIC_SUPABASE_PUBLISHABLE_KEY: {
+		public: true,
+	},
+	PUBLIC_SUPABASE_URL: {
+		public: true,
+	},
 })
